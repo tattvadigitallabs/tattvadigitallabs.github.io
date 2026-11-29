@@ -14,6 +14,7 @@ CATEGORIES = [
     {"id": "documents", "name": "Documents", "desc": "PDFs, scans and forms"},
     {"id": "photos", "name": "Photos & media", "desc": "Size, quality and sharing"},
     {"id": "money", "name": "Money", "desc": "Calculations you can trust"},
+    {"id": "business", "name": "Business", "desc": "Daily accounts and records"},
 ]
 
 pdf_faq = [
@@ -25,7 +26,64 @@ pdf_faq = [
     ("Can I use it to open PDFs from WhatsApp or email?", "Yes. Choose “Open with Tattva PDF Tools” to view the PDF, then use any tool on it."),
 ]
 
+kb_faq = [
+    ("Does my data go to a server?", "No. The khata is stored only on your phone and the app has no internet permission. Entries leave the phone only when you share a day or a report, or save a backup."),
+    ("What if I lose my phone?", "Back up to Google Drive or any folder with one tap, or turn on daily auto-backup. On a new phone, choose Restore from backup."),
+    ("Can I send the day on WhatsApp?", "Yes. After you submit a day, tap Share on WhatsApp. It sends the entries in the familiar format (\u201c400/- Lunch\u201d) with the day total. If you change a day after sharing, the app sends an \u201c(Updated)\u201d message."),
+    ("Can I bring in my old entries?", "Yes. Import a CSV saved from Excel or Google Sheets. Download the sample file, fill it, and check the preview before anything is saved. Lines already in the book are skipped."),
+    ("Can I change an old entry?", "Yes. Edited entries are marked \u201cedited\u201d and the change history keeps the old value, so totals never change silently."),
+    ("Is it only for one kind of business?", "No. Use one project per shop, office, site, branch or your home. Accounts can be suppliers, staff or kinds of expense like Rent or Fuel."),
+]
+
 APPS = [
+    {
+        "slug": "kharcha-book",
+        "name": "Kharcha Book",
+        "icon": "/assets/brand/kharcha-book-icon.svg",
+        "category": "business",
+        "status": "soon",
+        "released": "2026-11-29",
+        "tagline": "Daily expense khata for any business. Ledger per account, WhatsApp share, PDF and Excel reports.",
+        "summary": "Write the whole day's spending on one screen, keep a ledger for every supplier and person you pay, send the day on WhatsApp in the format you already use, and export PDF or Excel reports. The khata stays on your phone.",
+        "tags": ["One-screen day sheet", "WhatsApp share", "PDF & Excel reports"],
+        "keywords": "kharcha khata expense ledger business daily accounts site shop office whatsapp pdf excel csv",
+        "shots": ["kharcha-daysheet", "kharcha-day"],
+        "faq": kb_faq,
+        "support_tip": "Tip: before switching phones, use Settings → Back up now",
+        "privacy_updated": "28 November 2026",
+        "page": {
+            "title": "Kharcha Book: daily expense khata for any business",
+            "desc": "Write the day's spending in one go, keep a ledger per account, share the day on WhatsApp and export PDF or Excel reports. Free, no ads, stays on your phone.",
+            "og": "/assets/img/kharcha-og.png",
+            "h1": "Daily kharcha,", "h1_em": "sorted.",
+            "lead": "Enter the whole day on one screen, keep a ledger for every supplier and person you pay, and send the day to family or partners on WhatsApp, in the format you already use.",
+            "assure": ["Stays on your phone", "No ads, no account", "Free"],
+            "stage": ["kharcha-daysheet", "kharcha-day"],
+            "floats": [("Total: 17,710/-", "Shared on WhatsApp"), ("5 lines", "in under a minute")],
+            "proof": [("1 screen", "for the whole day"), ("Every", "account has a ledger"), ("PDF + Excel", "reports"), ("0 bytes", "sent to any server")],
+            "features": [
+                {"kicker": "The day sheet", "title": "The whole day on one screen.",
+                 "body": "Type a few letters, pick the account, enter the amount. Debit by default, Credit when money comes back. Remarks are one tap away when you need them.",
+                 "ticks": ["Back-dated entries for any earlier day", "Day total updates as you type", "Accounts come from your list, so no spelling mix-ups"],
+                 "shots": ["kharcha-daysheet", "kharcha-project"]},
+                {"kicker": "Share and report", "title": "Send the day on WhatsApp. Reports in PDF and Excel.",
+                 "body": "After you submit a day, share it as a WhatsApp message with every entry and the day total. For the month, for one account or any dates, make a PDF or Excel report.",
+                 "ticks": ["Changed a day after sharing? It sends an \u201c(Updated)\u201d message", "Whole project, every account, or one account's statement", "Share to WhatsApp, Gmail or Drive, or save to the phone"],
+                 "shots": ["kharcha-day", "kharcha-reports"]},
+                {"kicker": "A ledger for every account", "title": "Suppliers, staff, fuel, rent. Each with a running balance.",
+                 "body": "Open any account to see every payment, day by day, with the running balance. Edits are marked and the old value is kept, so totals never change silently.",
+                 "ticks": ["Search by amount, remarks or date", "Statement with opening and closing balance", "Import old entries from Excel or Google Sheets"],
+                 "shots": ["kharcha-ledger", "kharcha-import"]},
+            ],
+            "steps": [("Add your accounts", "Suppliers, staff, or kinds of expense like Rent or Fuel."),
+                      ("Write the day", "One line per payment: account, amount, optional remarks."),
+                      ("Share or report", "Send the day on WhatsApp, or make a PDF or Excel report.")],
+            "trust_title": "Your khata stays on your phone.",
+            "trust_body": "The app has no internet permission, no ads and no account. Back up to Google Drive or any folder you choose, and lock the app with your fingerprint if you like.",
+            "tiles": [("On-device", "No internet permission"), ("No accounts", "Nothing to sign up for"), ("Backups", "To Drive or any folder"), ("App lock", "Fingerprint or screen lock")],
+            "gallery": [("kharcha-daysheet", "The whole day on one screen"), ("kharcha-day", "Share the day on WhatsApp"), ("kharcha-ledger", "A ledger for every account"), ("kharcha-reports", "PDF and Excel reports"), ("kharcha-day-dark", "Comfortable in the dark")],
+        },
+    },
     {
         "slug": "pdf-tools",
         "name": "Tattva PDF Tools",
