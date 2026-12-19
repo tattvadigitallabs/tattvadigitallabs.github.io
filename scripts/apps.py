@@ -37,7 +37,7 @@ kb_faq = [
 
 epf_faq = [
     ("Is this an official EPFO app?", "No. EPF Tracker is made by Tattva Digital Labs and isn't affiliated with EPFO or the Government of India. It reads your data from EPFO's official Member Passbook site (passbook.epfindia.gov.in), using your own login, on your phone."),
-    ("Is my EPFO password safe?", "You type it into the app and it goes straight from your phone to EPFO's site, like signing in on a browser. It is never saved and never sent to us. We have no servers that could receive it."),
+    ("Is my EPFO password safe?", "You type it into the app and it goes straight from your phone to EPFO's site, like signing in on a browser. It is never sent to us; we have no servers that could receive it. If you turn on Remember UAN and password, it is saved only on your phone, encrypted with its own Android Keystore key, and the app then opens only with your fingerprint, face or phone PIN. You can forget it from Profile at any time."),
     ("Why do I type a captcha and OTP every time?", "EPFO asks for them on every sign-in. The app shows you EPFO's captcha and you type it yourself; it never tries to solve it. Android can offer to fill in the OTP from EPFO's SMS, but only after you approve it."),
     ("Why does a refresh take a while?", "EPFO's site is often slow, sometimes a minute or more just to open. The app keeps going in the background with a notification, signs out of EPFO when it's done, and tells you what changed. If EPFO fails part-way, your saved data is kept as it was."),
     ("What does \u201cNot transferred\u201d mean?", "That money is still under a past employer's Member ID. Transferring it into your current Member ID (Form 13, online) keeps your service continuous, which matters for tax-free withdrawal and pension."),
@@ -66,7 +66,7 @@ APPS = [
             "og": "/assets/img/epf-og.png",
             "h1": "Your EPF,", "h1_em": "all in one place.",
             "lead": "Sign in to EPFO's Member Passbook site from the app, and see every employer, every Member ID and every passbook entry, added up and explained.",
-            "assure": ["Stays on your phone", "Password never saved", "Not affiliated with EPFO"],
+            "assure": ["Stays on your phone", "Fingerprint lock", "Not affiliated with EPFO"],
             "stage": ["epf-overview", "epf-passbook"],
             "floats": [("+\u20b912,650", "New contribution: Oct 2026"), ("3 employers", "One balance")],
             "proof": [("Every", "employer and Member ID"), ("Each year's", "passbook, in plain words"), ("Background", "refresh with alerts"), ("0 bytes", "sent to our servers")],
@@ -88,8 +88,8 @@ APPS = [
                       ("Let it read", "The app reads your balances, service history and passbooks, then signs out of EPFO."),
                       ("See it all", "Your balance, every employer, every passbook year, and a retirement estimate.")],
             "trust_title": "Your EPF data stays on your phone.",
-            "trust_body": "You sign in on your own phone, directly with EPFO. What the app reads is stored encrypted on the phone and nowhere else. Your password is never saved, and nothing is sent to us.",
-            "tiles": [("Encrypted", "Key kept in Android Keystore"), ("Direct to EPFO", "No servers in between"), ("No password stored", "Typed each time you refresh"), ("Delete anytime", "One tap in Profile")],
+            "trust_body": "You sign in on your own phone, directly with EPFO. What the app reads is stored encrypted on the phone and nowhere else. Save your UAN and password only if you want to: they're encrypted on the phone, and the app opens only with your fingerprint or PIN. Nothing is sent to us.",
+            "tiles": [("Encrypted", "Key kept in Android Keystore"), ("Direct to EPFO", "No servers in between"), ("Fingerprint lock", "Opens only for you"), ("Delete anytime", "One tap in Profile")],
             "gallery": [("epf-overview", "Every employer, one balance"), ("epf-accounts", "Every job and Member ID"), ("epf-passbook", "A passbook you can read"), ("epf-calculator", "Your retirement estimate"), ("epf-dark", "Comfortable in the dark")],
         },
     },
