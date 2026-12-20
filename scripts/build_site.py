@@ -196,7 +196,7 @@ def product_page(app):
     return head(p["title"], p["desc"], HOME_CSS + APPS_CSS, "apps", og=p.get("og", "/assets/img/og.png")) + f'''
 <section class="band hero"><div class="wrap">
   <div class="reveal">
-    <span class="app-eyebrow"><img src="{app["icon"]}" alt="" width="28" height="28">{app["name"]} · {cat["name"]} · {"Web · Android soon" if app.get("web_url") else "Android"}</span>
+    <span class="app-eyebrow"><img src="{app["icon"]}" alt="" width="28" height="28">{app["name"]} · {cat["name"]} · {("Web · Android soon" if app.get("android", True) else "Web") if app.get("web_url") else "Android"}</span>
     <h1>{p["h1"]} <em>{p["h1_em"]}</em></h1>
     <p class="lead">{p["lead"]}</p>
     <ul class="assure">{assure}</ul>
@@ -245,7 +245,7 @@ def final_band(app, subject):
     if app.get("web_url"):
         return f'''<section class="band final reveal"><div class="wrap">
   <h2>Free to use today</h2>
-  <p>Open {app["name"]} in your phone or computer's browser. The Android app is coming soon to Google Play. Questions? See the <a href="/support/#{app["slug"]}">support page</a>.</p>
+  <p>Open {app["name"]} in your phone or computer's browser.{" The Android app is coming soon to Google Play." if app.get("android", True) else ""} Questions? See the <a href="/support/#{app["slug"]}">support page</a>.</p>
   <div class="cta">{web_button(app)}</div>
 </div></section>'''
     return f'''<section class="band final reveal"><div class="wrap">
@@ -264,7 +264,7 @@ def privacy_page():
     sections = ""
     for _, apps in by_category():
         for a in apps:
-            sections += product_head(a["slug"], a["name"], f'Android app · Updated {a["privacy_updated"]}', a["icon"]) + "\n"
+            sections += product_head(a["slug"], a["name"], f'{"Android app" if a.get("android", True) else "Web tool"} · Updated {a["privacy_updated"]}', a["icon"]) + "\n"
             sections += read(os.path.join(content_dir, "privacy", f'{a["slug"]}.html')) + "\n"
     body = f'''<div class="grid">
 <aside class="toc"><b>On this page</b>
