@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8325a"/><stop offset=".55" stop-color="#8a1c3c"/><stop offset="1" stop-color="#5a0f26"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".3" cy=".22" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <rect width="108" height="108" fill="url(#shine)"/>
+  <g transform="translate(54 54) scale(1.12) translate(-54 -54)">
+    <!-- a wedding-arch page with a lotus (same mark as the Android app) -->
+    <path d="M36,78V48C36,40 43,39 45,35C48,34 52,32 54,27.5C56,32 60,34 63,35C65,39 72,40 72,48V78C72,79.7 70.7,81 69,81H39C37.3,81 36,79.7 36,78Z" fill="#fff6e6" stroke="#e3b85c" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#fff6e6" stroke-width="1" stroke-linejoin="round">
+      <path d="M54,66C48.37,68.59 43.69,66.18 41.64,61.98C45.77,59.79 50.97,60.6 54,66Z" fill="#b98a2e"/>
+      <path d="M54,66C57.03,60.6 62.23,59.79 66.36,61.98C64.31,66.18 59.63,68.59 54,66Z" fill="#b98a2e"/>
+      <path d="M54,66C46.35,64.66 42.74,58.8 43.07,52.98C48.87,53.66 54.01,58.23 54,66Z" fill="#a82f50"/>
+      <path d="M54,66C53.99,58.23 59.13,53.66 64.93,52.98C65.26,58.8 61.65,64.66 54,66Z" fill="#a82f50"/>
+      <path d="M54,66C48.4,58.65 49.52,50.25 54,45C58.48,50.25 59.6,58.65 54,66Z" fill="#8a1c3c"/>
+    </g>
+    <path d="M44,73.5H64" stroke="#b98a2e" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>
