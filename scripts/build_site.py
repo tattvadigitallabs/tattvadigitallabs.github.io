@@ -26,12 +26,20 @@ LEGACY = {"legacy:image_compressor": image_compressor_page, "legacy:finance": fi
 # ---------------- Building blocks ----------------
 
 def status_badge(app):
+    if app.get("web_url") and not (app["status"] == "live" and app.get("play_url")):
+        return '<span class="badge live">Free on the web</span>'
     if app["status"] == "live" and app.get("play_url"):
         return '<span class="badge live">On Google Play</span>'
     return '<span class="badge soon">Coming soon</span>'
 
 
+def web_button(app):
+    return f'<a class="btn btn-store" href="{app["web_url"]}"><span><small>Free, no sign-up</small><b>Open in your browser</b></span></a>'
+
+
 def store_button(app):
+    if app.get("web_url") and not (app["status"] == "live" and app.get("play_url")):
+        return web_button(app)
     if app["status"] == "live" and app.get("play_url"):
         return f'<a class="btn btn-store" href="{app["play_url"]}">{PLAY}<span><small>Get it on</small><b>Google Play</b></span></a>'
     return f'<span class="btn btn-store">{PLAY}<span><small>Coming soon on</small><b>Google Play</b></span></span>'
@@ -52,7 +60,7 @@ def app_card(app):
 
 
 def next_card():
-    return f'''<div class="app-card next"><b>More on the way</b><span>New tools built the same way: simple, private, offline.
+    return f'''<div class="app-card next"><b>More on the way</b><span>New tools built the same way: simple and private.
 <a href="mailto:{EMAIL}?subject=App%20idea">Suggest one</a></span></div>'''
 
 
@@ -101,7 +109,7 @@ def home_page():
         <h3>{featured["name"]}</h3>
         <p>{featured["summary"]}</p>
         <div class="tags">{"".join(f"<span>{t}</span>" for t in featured["tags"])}</div>
-        <div class="actions"><a class="btn btn-dark" href="/{featured["slug"]}/">Learn more →</a>{status_badge(featured)}</div>
+        <div class="actions"><a class="btn btn-dark" href="/{featured["slug"]}/">Learn more →</a>{f'<a class="btn btn-ghost" href="{featured["web_url"]}">Use it free →</a>' if featured.get("web_url") else status_badge(featured)}</div>
       </div>
       <div class="shots">{shots}</div>
     </article>
@@ -159,7 +167,7 @@ def apps_page():
 <div class="app-grid" style="margin-top:32px">{next_card()}</div>'''
     return page("Apps · Tattva Digital Labs", "Every Tattva Digital Labs app, by category: documents, photos and money. Private, offline, no ads.",
                 "apps", f"{len(APPS)} apps · {len(by_category())} categories", "All apps",
-                "Simple, private tools for everyday jobs. Every app works offline and collects nothing about you.", body, APPS_CSS)
+                "Simple, private tools for everyday jobs. Every app keeps your data on your device.", body, APPS_CSS)
 
 
 # ---------------- Generic product page ----------------
@@ -188,7 +196,7 @@ def product_page(app):
     return head(p["title"], p["desc"], HOME_CSS + APPS_CSS, "apps", og=p.get("og", "/assets/img/og.png")) + f'''
 <section class="band hero"><div class="wrap">
   <div class="reveal">
-    <span class="app-eyebrow"><img src="{app["icon"]}" alt="" width="28" height="28">{app["name"]} · {cat["name"]} · Android</span>
+    <span class="app-eyebrow"><img src="{app["icon"]}" alt="" width="28" height="28">{app["name"]} · {cat["name"]} · {"Web · Android soon" if app.get("web_url") else "Android"}</span>
     <h1>{p["h1"]} <em>{p["h1_em"]}</em></h1>
     <p class="lead">{p["lead"]}</p>
     <ul class="assure">{assure}</ul>
@@ -229,12 +237,22 @@ def product_page(app):
   </section>
 </div>
 
-<section class="band final reveal"><div class="wrap">
+{final_band(app, subject)}
+''' + FOOT
+
+
+def final_band(app, subject):
+    if app.get("web_url"):
+        return f'''<section class="band final reveal"><div class="wrap">
+  <h2>Free to use today</h2>
+  <p>Open {app["name"]} in your phone or computer's browser. The Android app is coming soon to Google Play. Questions? See the <a href="/support/#{app["slug"]}">support page</a>.</p>
+  <div class="cta">{web_button(app)}</div>
+</div></section>'''
+    return f'''<section class="band final reveal"><div class="wrap">
   <h2>Coming soon to Google Play</h2>
   <p>Want early access or have a question? We'd love to hear from you. Answers to common questions are on the <a href="/support/#{app["slug"]}">support page</a>.</p>
   <div class="cta"><a class="btn btn-store" href="mailto:{EMAIL}?subject=Early%20access%20-%20{subject}"><span><small>Get early access</small><b>Email us</b></span></a></div>
-</div></section>
-''' + FOOT
+</div></section>'''
 
 
 # ---------------- Privacy ----------------
