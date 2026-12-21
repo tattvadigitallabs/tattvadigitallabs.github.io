@@ -40,7 +40,7 @@ def head(title, desc, extra_css='', current='', og='/assets/img/og.png'):
 FOOT = f'''<footer class="foot"><div class="wrap">
 <a class="brand" href="/">{MARK}<span>Tattva Digital Labs</span></a>
 <span><a href="/apps/">Apps</a> &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/support/">Support</a> &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span>
-<span>© 2026 Tattva Digital Labs</span>
+<span>© 2027 Tattva Digital Labs</span>
 </div></footer>
 <script src="/assets/site.js?v={ASSET_VERSION}" defer></script>
 </body></html>
