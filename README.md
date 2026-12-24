@@ -1,6 +1,6 @@
 # Tattva Digital Labs website
 
-Live at https://tattvadigitallabs.github.io (GitHub Pages, `main` branch).
+Live at https://tattvalabs.in (GitHub Pages, `main` branch, domain set in `CNAME`). The old address, tattvadigitallabs.github.io, forwards there; app privacy links still use it.
 
 | Page | Path |
 |---|---|
