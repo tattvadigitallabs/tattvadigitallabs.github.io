@@ -2,6 +2,8 @@
 import json
 import os
 
+# The site's own address, also set in CNAME.
+BASE = 'https://tattvalabs.in'
 EMAIL = 'support.tattvadigitallabs@gmail.com'
 # Bump when the CSS or pictures change so browsers don't keep stale copies.
 ASSET_VERSION = '2026-12-24'
@@ -18,7 +20,7 @@ def head(title, desc, current='', og='/assets/img/og.jpg', preload=''):
 <title>{title}</title><meta name="description" content="{desc}">
 <meta name="theme-color" content="#EEEDE8"><meta name="color-scheme" content="light">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://tattvalabs.in{og}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{BASE}{og}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/halant-semibold-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
