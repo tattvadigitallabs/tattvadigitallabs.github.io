@@ -36,7 +36,7 @@ def head(title, desc, current='', og='/assets/img/og.jpg', preload=''):
 
 FOOT = f'''<footer class="foot"><div class="wrap">
 <nav aria-label="Footer"><a href="/apps/">Apps</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
-<p>© 2027 Tattva Digital Labs</p>
+<p>© 2026 Tattva Digital Labs</p>
 </div></footer>
 </body></html>
 '''
