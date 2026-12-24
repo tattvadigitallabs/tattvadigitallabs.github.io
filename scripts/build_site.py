@@ -6,7 +6,10 @@ Builds the Tattva Digital Labs website from the app registry (apps.py) and conte
 Every page that lists apps (home, /apps/, privacy, support) is generated from APPS, so adding an app to the
 registry is enough for it to appear everywhere.
 """
+import html as html_lib
+import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -126,8 +129,9 @@ def product_page(app):
 {feats}<p class="sample">The screens show sample data.</p>
 {extra}
 <section class="plain"><h2>How it works</h2><ol class="steps">{steps}</ol></section>
+<section class="plain"><h2>Common questions</h2>{faq_block(app["faq"])}</section>
 <section class="plain"><h2>{p["trust_title"]}</h2><div><p>{p["trust_body"]}</p>
-<p><a href="/privacy/#{app["slug"]}">Privacy details</a> and <a href="/support/#{app["slug"]}">common questions</a></p></div></section>
+<p><a href="/privacy/#{app["slug"]}">Privacy details</a></p></div></section>
 <section class="plain"><h2>Also from us</h2><ul class="others">{others}</ul></section>
 </div>
 </main>
@@ -173,6 +177,73 @@ def support_page():
                 "How can we help?", "Choose an app for quick answers, or write to us directly.", body)
 
 
+# ---------------- For search engines and AI assistants ----------------
+
+ORG_ID = f"{BASE}/#organization"
+
+
+def plain(text):
+    return html_lib.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+
+
+def faq_data(items):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in items]}
+
+
+def app_data(app):
+    """Only what the page itself says. No price or rating is claimed for an app nobody can get yet."""
+    d = {"@type": "WebApplication" if on_web(app) else "MobileApplication", "name": app["name"],
+         "description": plain(app["summary"]), "url": app["web_url"] if on_web(app) else f'{BASE}/{app["slug"]}/',
+         "applicationCategory": CATEGORY[app["category"]],
+         "operatingSystem": "Any (web browser)" if on_web(app) else "Android",
+         "image": f'{BASE}{app["page"].get("og", "/assets/img/og.jpg")}', "publisher": {"@id": ORG_ID}}
+    if on_web(app) and "Free on the web" in app["tags"]:
+        d["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "INR"}
+    return d
+
+
+CATEGORY = {"business": "BusinessApplication", "photos": "MultimediaApplication", "documents": "UtilitiesApplication", "money": "FinanceApplication"}
+
+
+def structured_data(path):
+    org = {"@type": "Organization", "@id": ORG_ID, "name": "Tattva Digital Labs", "url": f"{BASE}/", "email": EMAIL,
+           "logo": f"{BASE}/assets/brand/tattva-mark.svg", "areaServed": "IN",
+           "address": {"@type": "PostalAddress", "addressLocality": "Hisar", "addressRegion": "Haryana", "addressCountry": "IN"}}
+    graph = [org]
+    slug = path.removesuffix("index.html").strip("/")
+    app = next((a for a in APPS if a["slug"] == slug), None)
+    if not slug:
+        graph += [{"@type": "WebSite", "name": "Tattva Digital Labs", "url": f"{BASE}/", "publisher": {"@id": ORG_ID}},
+                  {"@type": "ItemList", "itemListElement": [
+                      {"@type": "ListItem", "position": i, "name": a["name"], "url": f'{BASE}/{a["slug"]}/'} for i, a in enumerate(APPS, 1)]}]
+    if app:
+        graph += [app_data(app), faq_data(app["faq"]), {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Apps", "item": f"{BASE}/apps/"},
+            {"@type": "ListItem", "position": 2, "name": app["name"], "item": f"{BASE}/{slug}/"}]}]
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{data}</script>'
+
+
+def llms_txt():
+    def line(a):
+        where = f'Use it at {a["web_url"]}' if on_web(a) else availability(a)
+        return f'- [{a["name"]}]({BASE}/{a["slug"]}/): {plain(a["summary"])} {where}.'
+    listed = "\n".join(line(a) for a in APPS)
+    return f"""# Tattva Digital Labs
+
+> A small software studio in Hisar, India. It makes simple, private tools for documents, photos, money and small business. The apps work on the user's own phone or in the browser, so files stay with the user. No ads.
+
+## Products
+{listed}
+
+## More
+- [Privacy]({BASE}/privacy/): what each app does with information
+- [Support]({BASE}/support/): answers to common questions
+- Contact: {EMAIL}
+"""
+
+
 # ---------------- Build ----------------
 
 files = {
@@ -194,6 +265,7 @@ for path, html in files.items():
     os.makedirs(os.path.dirname(full) or root, exist_ok=True)
     url = page_url(path)
     html = html.replace('<meta property="og:type"', f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">\n<meta property="og:type"', 1)
+    html = html.replace("</head>", structured_data(path) + "\n</head>", 1)
     with open(full, "w") as f:
         f.write(html)
 
@@ -203,4 +275,6 @@ with open(os.path.join(root, "sitemap.xml"), "w") as f:
     f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{locs}</urlset>\n')
 with open(os.path.join(root, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+with open(os.path.join(root, "llms.txt"), "w") as f:
+    f.write(llms_txt())
 print("built", list(files))

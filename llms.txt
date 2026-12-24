@@ -1,0 +1,18 @@
+# Tattva Digital Labs
+
+> A small software studio in Hisar, India. It makes simple, private tools for documents, photos, money and small business. The apps work on the user's own phone or in the browser, so files stay with the user. No ads.
+
+## Products
+- [DPDP Kit](https://tattvalabs.in/dpdp-kit/): Get ready for India's DPDP Rules before 13 May 2027. Keep your data inventory, privacy notice, vendor and security registers, breach register and rights requests in one place, and export a dated evidence pack. Free for the first 50 businesses; your records stay in your browser. Use it at https://dpdp.tattvalabs.in/.
+- [FitKB](https://tattvalabs.in/fitkb/): Type the size your form asks for and get a file that fits: a photo under 20 KB, a signature between 10 and 20 KB, a PDF under 200 KB, or an exact size in pixels or cm. Free on the web, and your files never leave your device. Use it at https://fitkb.tattvalabs.in/.
+- [Biodata Maker](https://tattvalabs.in/biodata-maker/): Fill in your details, add a photo, pick a design and download a one-page marriage biodata as a PDF or image. Free to use on the web, in 12 Indian languages. Your details stay on your device. Use it at https://biodata.tattvalabs.in/.
+- [EPF Tracker](https://tattvalabs.in/epf-tracker/): Sign in to EPFO's Member Passbook site from the app and see your total PF balance, every employer and Member ID, each year's passbook in plain words, and what you could retire with. Your data stays on your phone. Coming to Google Play.
+- [Kharcha Book](https://tattvalabs.in/kharcha-book/): Write the whole day's spending on one screen, keep a ledger for every supplier and person you pay, send the day on WhatsApp in the format you already use, and export PDF or Excel reports. The khata stays on your phone. Coming to Google Play.
+- [Tattva PDF Tools](https://tattvalabs.in/pdf-tools/): Get documents ready for any form or exam portal: compress to an exact size (never over the limit), scan to PDF, put an ID card on one page, merge, split, organize, lock and unlock. Coming to Google Play.
+- [Tattva Image Compressor](https://tattvalabs.in/image-compressor/): Compress photos to the exact size you need, like 200 KB for forms, exam and job portals, with the best quality that fits. Entirely offline. Coming to Google Play.
+- [Tattva Finance Calculator](https://tattvalabs.in/finance-calculator/): EMI, SIP, income tax, FD, PPF, GST and more, with every result explained: the method, the assumptions, and what the number means for you. Entirely offline. Coming to Google Play.
+
+## More
+- [Privacy](https://tattvalabs.in/privacy/): what each app does with information
+- [Support](https://tattvalabs.in/support/): answers to common questions
+- Contact: support.tattvadigitallabs@gmail.com
