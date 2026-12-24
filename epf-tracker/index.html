@@ -1,128 +1,45 @@
 <!doctype html>
-<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>EPF Tracker: your EPF balance, passbook and retirement estimate</title><meta name="description" content="See your EPF balance across every employer, read your passbook in plain words, spot old accounts you never transferred, and estimate your retirement corpus. Your data stays on your phone.">
-<meta name="theme-color" content="#061010">
+<meta name="theme-color" content="#EEEDE8"><meta name="color-scheme" content="light">
 <meta property="og:type" content="website"><meta property="og:title" content="EPF Tracker: your EPF balance, passbook and retirement estimate"><meta property="og:description" content="See your EPF balance across every employer, read your passbook in plain words, spot old accounts you never transferred, and estimate your retirement corpus. Your data stays on your phone.">
 <meta property="og:image" content="https://tattvadigitallabs.github.io/assets/img/epf-og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/halant-semibold-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=2026-11-28"><link rel="stylesheet" href="/assets/home.css?v=2026-11-28"><link rel="stylesheet" href="/assets/apps.css?v=2026-11-28">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-24">
 </head><body>
-<header class="nav"><div class="wrap">
-<a class="brand" href="/"><img class="mark-img" src="/assets/brand/tattva-mark.svg" alt="" width="34" height="34"><span class="name">Tattva Digital Labs</span></a>
-<nav><a href="/apps/" aria-current="page">Apps</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
-</div></header>
-
-<section class="band hero"><div class="wrap">
-  <div class="reveal">
-    <span class="app-eyebrow"><img src="/assets/brand/epf-tracker-icon.svg" alt="" width="28" height="28">EPF Tracker · Money · Android</span>
-    <h1>Your EPF, <em>all in one place.</em></h1>
-    <p class="lead">Sign in to EPFO's Member Passbook site from the app, and see every employer, every Member ID and every passbook entry, added up and explained.</p>
-    <ul class="assure"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg> Stays on your phone</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg> Fingerprint lock</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg> Not affiliated with EPFO</li></ul>
-    <div class="cta"><span class="btn btn-store"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f6e6a" d="M4.2 2.6c-.13.15-.2.37-.2.65v17.5c0 .28.07.5.2.65l.04.04L14 11.7v-.2L4.24 2.56z"/><path fill="#14b8a6" d="M17.3 15l-3.3-3.3v-.2l3.3-3.3.07.04 3.9 2.22c1.12.63 1.12 1.67 0 2.3l-3.9 2.22z"/><path fill="#0b5a57" d="M17.37 14.96L14 11.6 4.2 21.4c.36.38.96.43 1.64.04l11.53-6.48"/><path fill="#2dd4bf" d="M17.37 8.24L5.84 1.76C5.16 1.37 4.56 1.42 4.2 1.8L14 11.6z"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></span><a class="btn btn-ghost" href="#features">See how it works</a></div>
-  </div>
-  <div class="stage reveal" aria-hidden="true"><div class="device d1"><img src="/assets/img/epf-overview.jpg" alt="" loading="lazy" width="450" height="1000"></div><div class="device d2"><img src="/assets/img/epf-passbook.jpg" alt="" loading="lazy" width="450" height="1000"></div><div class="float f1">+₹12,650<span>New contribution: Oct 2026</span></div><div class="float f2">3 employers<span>One balance</span></div></div>
-</div></section>
-
-<div class="wrap">
-  <div class="proof reveal"><div class="grid"><div class="cell"><b>Every</b><span>employer and Member ID</span></div><div class="cell"><b>Each year's</b><span>passbook, in plain words</span></div><div class="cell"><b>Background</b><span>refresh with alerts</span></div><div class="cell"><b>0 bytes</b><span>sent to our servers</span></div></div></div>
-  <section class="feature" id="features">
-    <div class="copy reveal"><span class="kicker">One balance</span><h2>Every employer under your UAN, added up.</h2><p>Your total PF balance, your share and your employer's, and the pension (EPS) part, across every job you've had. Each employer shows its own balance and status.</p><ul class="ticks"><li>Current, not transferred and closed accounts</li><li>Total service and joining dates</li><li>What changed since your last refresh</li></ul></div>
-    <div class="pair reveal"><div class="device"><img src="/assets/img/epf-overview.jpg" alt="" loading="lazy" width="450" height="1000"></div><div class="device"><img src="/assets/img/epf-accounts.jpg" alt="" loading="lazy" width="450" height="1000"></div></div>
-  </section><section class="feature rev">
-    <div class="copy reveal"><span class="kicker">A passbook you can read</span><h2>Every deposit, interest credit and withdrawal.</h2><p>Each year at a glance: opening balance, contributions, withdrawals, interest and closing balance. Every entry says what it was, in plain words.</p><ul class="ticks"><li>Filter by contributions, interest, withdrawals or transfers</li><li>Wage month, deposit date and your share for each entry</li><li>Every year EPFO shows, for every employer</li></ul></div>
-    <div class="pair reveal"><div class="device"><img src="/assets/img/epf-passbook.jpg" alt="" loading="lazy" width="450" height="1000"></div><div class="device"><img src="/assets/img/epf-detail.jpg" alt="" loading="lazy" width="450" height="1000"></div></div>
-  </section><section class="feature">
-    <div class="copy reveal"><span class="kicker">Checks and a calculator</span><h2>Know when something looks off. See where you're headed.</h2><p>The app points out old accounts you never transferred, interest that hasn't been credited and KYC gaps. The calculator projects your EPF at retirement, filled in from your own data.</p><ul class="ticks"><li>Alerts for missed deposits</li><li>Change pay, raise, retirement age or VPF to compare</li><li>Comfortable in the dark</li></ul></div>
-    <div class="pair reveal"><div class="device"><img src="/assets/img/epf-checks.jpg" alt="" loading="lazy" width="450" height="1000"></div><div class="device"><img src="/assets/img/epf-calculator.jpg" alt="" loading="lazy" width="450" height="1000"></div></div>
-  </section>
-  <section class="how">
-    <span class="kicker reveal">Effortless</span>
-    <h2 class="reveal">Three taps. Done.</h2>
-    <p class="muted reveal">No sign-up. No settings to learn.</p>
-    <div class="steps"><div class="step reveal"><span class="n">STEP 01</span><h3>Connect with EPFO</h3><p>Type your UAN, password and EPFO's captcha, then the OTP EPFO sends.</p></div><div class="step reveal"><span class="n">STEP 02</span><h3>Let it read</h3><p>The app reads your balances, service history and passbooks, then signs out of EPFO.</p></div><div class="step reveal"><span class="n">STEP 03</span><h3>See it all</h3><p>Your balance, every employer, every passbook year, and a retirement estimate.</p></div></div>
-  </section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a class="brand" href="/"><img src="/assets/brand/tattva-mark.svg" alt="" width="32" height="32"><span>Tattva Digital Labs</span></a>
+<nav aria-label="Main"><a href="/apps/" aria-current="page">Apps</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+</header>
+<main id="main">
+<div class="hero">
+<div class="hero-copy"><p class="name">EPF Tracker</p>
+<h1>Your EPF, all in one place.</h1>
+<p class="lead">Sign in to EPFO's Member Passbook site from the app, and see every employer, every Member ID and every passbook entry, added up and explained.</p>
+<div class="act"><a class="btn" href="mailto:support.tattvadigitallabs@gmail.com?subject=Early%20access%20-%20EPF%20Tracker">Ask for early access</a><span>Coming to Google Play</span></div>
+<ul class="facts"><li>Stays on your phone</li><li>Fingerprint lock</li><li>Not affiliated with EPFO</li></ul></div>
+<div class="hero-art" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/art/epf-tracker-700.avif?v=2026-12-24 700w, /assets/art/epf-tracker-1200.avif?v=2026-12-24 1200w" sizes="(max-width:899px) 100vw, 56vw"><img src="/assets/art/epf-tracker-1200.webp?v=2026-12-24" alt="" width="1200" height="640" fetchpriority="high"></picture></div>
 </div>
-
-<section class="band trust reveal"><div class="wrap">
-  <div>
-    <span class="kicker">Private by design</span>
-    <h2>Your EPF data stays on your phone.</h2>
-    <p>You sign in on your own phone, directly with EPFO. What the app reads is stored encrypted on the phone and nowhere else. Save your UAN and password only if you want to: they're encrypted on the phone, and the app opens only with your fingerprint or PIN. Nothing is sent to us. <a href="/privacy/#epf-tracker">Read its privacy details</a>.</p>
-  </div>
-  <div class="tiles"><div class="tile"><b>Encrypted</b><span>Key kept in Android Keystore</span></div><div class="tile"><b>Direct to EPFO</b><span>No servers in between</span></div><div class="tile"><b>Fingerprint lock</b><span>Opens only for you</span></div><div class="tile"><b>Delete anytime</b><span>One tap in Profile</span></div></div>
-</div></section>
-
 <div class="wrap">
-  <section class="gallery-sec">
-    <span class="kicker reveal">Crafted with care</span>
-    <h2 class="reveal">A closer look</h2>
-    <div class="gallery"><figure><div class="device"><img src="/assets/img/epf-overview.jpg" alt="Every employer, one balance" loading="lazy" width="450" height="1000"></div><figcaption>Every employer, one balance</figcaption></figure><figure><div class="device"><img src="/assets/img/epf-accounts.jpg" alt="Every job and Member ID" loading="lazy" width="450" height="1000"></div><figcaption>Every job and Member ID</figcaption></figure><figure><div class="device"><img src="/assets/img/epf-passbook.jpg" alt="A passbook you can read" loading="lazy" width="450" height="1000"></div><figcaption>A passbook you can read</figcaption></figure><figure><div class="device"><img src="/assets/img/epf-calculator.jpg" alt="Your retirement estimate" loading="lazy" width="450" height="1000"></div><figcaption>Your retirement estimate</figcaption></figure><figure><div class="device"><img src="/assets/img/epf-dark.jpg" alt="Comfortable in the dark" loading="lazy" width="450" height="1000"></div><figcaption>Comfortable in the dark</figcaption></figure></div>
-  </section>
-  <section class="more-apps">
-    <div class="dir-head"><div><span class="kicker">From Tattva</span><h2>More apps</h2></div><a class="all-link" href="/apps/">All apps →</a></div>
-    <div class="app-grid"><a class="app-card" href="/dpdp-kit/" data-cat="business" data-search="dpdp kit dpdp compliance records for indian small businesses: data inventory, privacy notice, breach register, evidence pack. business dpdp act 2023 dpdp rules 2025 compliance kit small business india privacy notice rule 3 breach notification 72 hours data protection board data inventory consent grievance officer free for the first 50 runs in your browser excel export">
-  <div class="top"><img class="icon" src="/assets/brand/dpdp-kit-icon.svg" alt="" width="56" height="56" loading="lazy"><span class="badge live">Free on the web</span></div>
-  <span class="cat">Business</span>
-  <h3>DPDP Kit</h3>
-  <p>DPDP compliance records for Indian small businesses: data inventory, privacy notice, breach register, evidence pack.</p>
-  <div class="tags"><span>Free for the first 50</span><span>Runs in your browser</span><span>Excel export</span></div>
-  <span class="more">Learn more <span aria-hidden="true">→</span></span>
-</a><a class="app-card" href="/fitkb/" data-cat="photos" data-search="fitkb make any photo, signature or pdf fit an upload limit: exact kb, pixels or cm. photos & media resize image to 20kb 50kb 100kb kb photo resizer signature resize compress pdf to 200kb 100kb photo size cm pixels upload limit form us visa photo free on the web exact kb size nothing uploaded">
-  <div class="top"><img class="icon" src="/assets/brand/fitkb-icon.svg" alt="" width="56" height="56" loading="lazy"><span class="badge live">Free on the web</span></div>
-  <span class="cat">Photos & media</span>
-  <h3>FitKB</h3>
-  <p>Make any photo, signature or PDF fit an upload limit: exact KB, pixels or cm.</p>
-  <div class="tags"><span>Free on the web</span><span>Exact KB size</span><span>Nothing uploaded</span></div>
-  <span class="more">Learn more <span aria-hidden="true">→</span></span>
-</a><a class="app-card" href="/biodata-maker/" data-cat="documents" data-search="biodata maker make a beautiful marriage biodata in 2 minutes. 12 indian languages, one page, free pdf. documents marriage biodata maker format shaadi rishta vivah bayodata pdf hindi marathi gujarati tamil telugu bengali kannada malayalam punjabi whatsapp free on the web 12 languages one-page pdf">
-  <div class="top"><img class="icon" src="/assets/brand/biodata-maker-icon.svg" alt="" width="56" height="56" loading="lazy"><span class="badge live">Free on the web</span></div>
-  <span class="cat">Documents</span>
-  <h3>Biodata Maker</h3>
-  <p>Make a beautiful marriage biodata in 2 minutes. 12 Indian languages, one page, free PDF.</p>
-  <div class="tags"><span>Free on the web</span><span>12 languages</span><span>One-page PDF</span></div>
-  <span class="more">Learn more <span aria-hidden="true">→</span></span>
-</a><a class="app-card" href="/kharcha-book/" data-cat="business" data-search="kharcha book daily expense khata for any business. ledger per account, whatsapp share, pdf and excel reports. business kharcha khata expense ledger business daily accounts site shop office whatsapp pdf excel csv one-screen day sheet whatsapp share pdf & excel reports">
-  <div class="top"><img class="icon" src="/assets/brand/kharcha-book-icon.svg" alt="" width="56" height="56" loading="lazy"><span class="badge soon">Coming soon</span></div>
-  <span class="cat">Business</span>
-  <h3>Kharcha Book</h3>
-  <p>Daily expense khata for any business. Ledger per account, WhatsApp share, PDF and Excel reports.</p>
-  <div class="tags"><span>One-screen day sheet</span><span>WhatsApp share</span><span>PDF & Excel reports</span></div>
-  <span class="more">Learn more <span aria-hidden="true">→</span></span>
-</a><a class="app-card" href="/pdf-tools/" data-cat="documents" data-search="tattva pdf tools compress pdfs to any size limit, scan, merge, split and unlock. fully offline. documents pdf compress 100kb 200kb merge split scan unlock password aadhaar id card viewer exact-size compression scanner merge & split pdf viewer">
-  <div class="top"><img class="icon" src="/assets/brand/pdf-tools-icon.svg" alt="" width="56" height="56" loading="lazy"><span class="badge soon">Coming soon</span></div>
-  <span class="cat">Documents</span>
-  <h3>Tattva PDF Tools</h3>
-  <p>Compress PDFs to any size limit, scan, merge, split and unlock. Fully offline.</p>
-  <div class="tags"><span>Exact-size compression</span><span>Scanner</span><span>Merge & split</span></div>
-  <span class="more">Learn more <span aria-hidden="true">→</span></span>
-</a><a class="app-card" href="/image-compressor/" data-cat="photos" data-search="tattva image compressor compress photos to the exact size you need, with the best quality that fits. entirely offline. photos & media image photo compress resize jpeg kb form exam job portal batch exact-size compression batch of 50 before/after compare">
-  <div class="top"><img class="icon" src="/assets/brand/image-compressor-icon.svg" alt="" width="56" height="56" loading="lazy"><span class="badge soon">Coming soon</span></div>
-  <span class="cat">Photos & media</span>
-  <h3>Tattva Image Compressor</h3>
-  <p>Compress photos to the exact size you need, with the best quality that fits. Entirely offline.</p>
-  <div class="tags"><span>Exact-size compression</span><span>Batch of 50</span><span>Before/after compare</span></div>
-  <span class="more">Learn more <span aria-hidden="true">→</span></span>
-</a><a class="app-card" href="/finance-calculator/" data-cat="money" data-search="tattva finance calculator emi, sip, income tax, fd, ppf and gst, with every result explained. entirely offline. money finance emi sip income tax fd ppf gst loan calculator india lakh crore calculation passport what-if scenarios 13 calculators">
-  <div class="top"><img class="icon" src="/assets/brand/finance-calculator-icon.svg" alt="" width="56" height="56" loading="lazy"><span class="badge soon">Coming soon</span></div>
-  <span class="cat">Money</span>
-  <h3>Tattva Finance Calculator</h3>
-  <p>EMI, SIP, income tax, FD, PPF and GST, with every result explained. Entirely offline.</p>
-  <div class="tags"><span>Calculation Passport</span><span>What-if scenarios</span><span>13 calculators</span></div>
-  <span class="more">Learn more <span aria-hidden="true">→</span></span>
-</a></div>
-  </section>
-</div>
+<section class="feature" id="features"><div class="copy"><h2>Every employer under your UAN, added up.</h2><p>Your total PF balance, your share and your employer's, and the pension (EPS) part, across every job you've had. Each employer shows its own balance and status.</p><ul><li>Current, not transferred and closed accounts</li><li>Total service and joining dates</li><li>What changed since your last refresh</li></ul></div>
+<div class="phones"><img class="phone" src="/assets/img/epf-overview.jpg" alt="" loading="lazy" width="450" height="1000"><img class="phone" src="/assets/img/epf-accounts.jpg" alt="" loading="lazy" width="450" height="1000"></div></section>
+<section class="feature"><div class="copy"><h2>Every deposit, interest credit and withdrawal.</h2><p>Each year at a glance: opening balance, contributions, withdrawals, interest and closing balance. Every entry says what it was, in plain words.</p><ul><li>Filter by contributions, interest, withdrawals or transfers</li><li>Wage month, deposit date and your share for each entry</li><li>Every year EPFO shows, for every employer</li></ul></div>
+<div class="phones"><img class="phone" src="/assets/img/epf-passbook.jpg" alt="" loading="lazy" width="450" height="1000"><img class="phone" src="/assets/img/epf-detail.jpg" alt="" loading="lazy" width="450" height="1000"></div></section>
+<section class="feature"><div class="copy"><h2>Know when something looks off. See where you're headed.</h2><p>The app points out old accounts you never transferred, interest that hasn't been credited and KYC gaps. The calculator projects your EPF at retirement, filled in from your own data.</p><ul><li>Alerts for missed deposits</li><li>Change pay, raise, retirement age or VPF to compare</li><li>Comfortable in the dark</li></ul></div>
+<div class="phones"><img class="phone" src="/assets/img/epf-checks.jpg" alt="" loading="lazy" width="450" height="1000"><img class="phone" src="/assets/img/epf-calculator.jpg" alt="" loading="lazy" width="450" height="1000"></div></section>
+<p class="sample">The screens show sample data.</p>
 
-<section class="band final reveal"><div class="wrap">
-  <h2>Coming soon to Google Play</h2>
-  <p>Want early access or have a question? We'd love to hear from you. Answers to common questions are on the <a href="/support/#epf-tracker">support page</a>.</p>
-  <div class="cta"><a class="btn btn-store" href="mailto:support.tattvadigitallabs@gmail.com?subject=Early%20access%20-%20EPF%20Tracker"><span><small>Get early access</small><b>Email us</b></span></a></div>
-</div></section>
+<section class="plain"><h2>How it works</h2><ol class="steps"><li><b>Connect with EPFO</b><span>Type your UAN, password and EPFO's captcha, then the OTP EPFO sends.</span></li><li><b>Let it read</b><span>The app reads your balances, service history and passbooks, then signs out of EPFO.</span></li><li><b>See it all</b><span>Your balance, every employer, every passbook year, and a retirement estimate.</span></li></ol></section>
+<section class="plain"><h2>Your EPF data stays on your phone.</h2><div><p>You sign in on your own phone, directly with EPFO. What the app reads is stored encrypted on the phone and nowhere else. Save your UAN and password only if you want to: they're encrypted on the phone, and the app opens only with your fingerprint or PIN. Nothing is sent to us.</p>
+<p><a href="/privacy/#epf-tracker">Privacy details</a> and <a href="/support/#epf-tracker">common questions</a></p></div></section>
+<section class="plain"><h2>Also from us</h2><ul class="others"><li><a href="/dpdp-kit/"><picture><source type="image/avif" srcset="/assets/art/dpdp-kit-sq.avif?v=2026-12-24"><img class="thumb" src="/assets/art/dpdp-kit-sq.webp?v=2026-12-24" alt="" width="56" height="56" loading="lazy"></picture><span>DPDP Kit</span></a></li><li><a href="/fitkb/"><picture><source type="image/avif" srcset="/assets/art/fitkb-sq.avif?v=2026-12-24"><img class="thumb" src="/assets/art/fitkb-sq.webp?v=2026-12-24" alt="" width="56" height="56" loading="lazy"></picture><span>FitKB</span></a></li><li><a href="/biodata-maker/"><picture><source type="image/avif" srcset="/assets/art/biodata-maker-sq.avif?v=2026-12-24"><img class="thumb" src="/assets/art/biodata-maker-sq.webp?v=2026-12-24" alt="" width="56" height="56" loading="lazy"></picture><span>Biodata Maker</span></a></li><li><a href="/kharcha-book/"><picture><source type="image/avif" srcset="/assets/art/kharcha-book-sq.avif?v=2026-12-24"><img class="thumb" src="/assets/art/kharcha-book-sq.webp?v=2026-12-24" alt="" width="56" height="56" loading="lazy"></picture><span>Kharcha Book</span></a></li><li><a href="/pdf-tools/"><picture><source type="image/avif" srcset="/assets/art/pdf-tools-sq.avif?v=2026-12-24"><img class="thumb" src="/assets/art/pdf-tools-sq.webp?v=2026-12-24" alt="" width="56" height="56" loading="lazy"></picture><span>Tattva PDF Tools</span></a></li><li><a href="/image-compressor/"><picture><source type="image/avif" srcset="/assets/art/image-compressor-sq.avif?v=2026-12-24"><img class="thumb" src="/assets/art/image-compressor-sq.webp?v=2026-12-24" alt="" width="56" height="56" loading="lazy"></picture><span>Tattva Image Compressor</span></a></li><li><a href="/finance-calculator/"><picture><source type="image/avif" srcset="/assets/art/finance-calculator-sq.avif?v=2026-12-24"><img class="thumb" src="/assets/art/finance-calculator-sq.webp?v=2026-12-24" alt="" width="56" height="56" loading="lazy"></picture><span>Tattva Finance Calculator</span></a></li></ul></section>
+</div>
+</main>
 <footer class="foot"><div class="wrap">
-<a class="brand" href="/"><img class="mark-img" src="/assets/brand/tattva-mark.svg" alt="" width="34" height="34"><span>Tattva Digital Labs</span></a>
-<span><a href="/apps/">Apps</a> &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/support/">Support</a> &nbsp;·&nbsp; <a href="mailto:support.tattvadigitallabs@gmail.com">support.tattvadigitallabs@gmail.com</a></span>
-<span>© 2027 Tattva Digital Labs</span>
+<nav aria-label="Footer"><a href="/apps/">Apps</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="mailto:support.tattvadigitallabs@gmail.com">support.tattvadigitallabs@gmail.com</a></nav>
+<p>© 2027 Tattva Digital Labs</p>
 </div></footer>
-<script src="/assets/site.js?v=2026-11-28" defer></script>
 </body></html>

@@ -1,7 +1,7 @@
 from site_lib import EMAIL
 
 general_faq = [
- ("Do your apps collect my data?", "No personal data is collected by our apps. See the <a href=\"/privacy/\">privacy page</a> for each app's details."),
+ ("Do your apps collect my data?", "What you put into our apps stays on your phone or in your browser. We receive a contact only if you claim a free offer on DPDP Kit or Biodata Maker, or write to us. The <a href=\"/privacy/\">privacy page</a> has the details for each app."),
  ("How do I contact you?", f"Email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. We usually reply within a few days."),
 ]
 ic_faq = [
