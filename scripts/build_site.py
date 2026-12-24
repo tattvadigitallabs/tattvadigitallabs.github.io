@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from apps import APPS, GENERAL_FAQ, by_category  # noqa: E402
-from site_lib import EMAIL, FOOT, art, case_picture, faq_block, head, page, phone, product_head, read, thumb  # noqa: E402
+from site_lib import BASE, EMAIL, FOOT, art, case_picture, faq_block, head, page, phone, product_head, read, thumb  # noqa: E402
 
 root = sys.argv[1]
 content_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content")
@@ -184,9 +184,23 @@ files = {
 for a in APPS:
     files[f'{a["slug"]}/index.html'] = product_page(a)
 
+
+def page_url(path):
+    return f'{BASE}/{path.removesuffix("index.html")}'
+
+
 for path, html in files.items():
     full = os.path.join(root, path)
     os.makedirs(os.path.dirname(full) or root, exist_ok=True)
+    url = page_url(path)
+    html = html.replace('<meta property="og:type"', f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">\n<meta property="og:type"', 1)
     with open(full, "w") as f:
         f.write(html)
+
+# For search engines: every page, at its one official address.
+locs = "".join(f"<url><loc>{page_url(p)}</loc></url>\n" for p in files)
+with open(os.path.join(root, "sitemap.xml"), "w") as f:
+    f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{locs}</urlset>\n')
+with open(os.path.join(root, "robots.txt"), "w") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 print("built", list(files))
